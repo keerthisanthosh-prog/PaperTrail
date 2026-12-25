@@ -1,3 +1,4 @@
+
 import type {
   ComparisonResponse,
   HealthStatus,
@@ -10,8 +11,10 @@ import type {
   ResearchGapResponse,
 } from "../types";
 
+const API_BASE_URL = "https://papertrail-5zxv.onrender.com";
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  const res = await fetch(`${API_BASE_URL}${url}`, init);
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
     try {
@@ -44,7 +47,8 @@ export const api = {
     });
   },
 
-  getPaper: (paperId: string) => request<PaperDetail>(`/api/papers/${encodeURIComponent(paperId)}`),
+  getPaper: (paperId: string) =>
+    request<PaperDetail>(`/api/papers/${encodeURIComponent(paperId)}`),
 
   getPaperPages: (paperId: string) =>
     request<PaperPage[]>(`/api/papers/${encodeURIComponent(paperId)}/pages`),
@@ -102,5 +106,5 @@ export const api = {
   listReports: () => request<ReportResponse[]>("/api/reports"),
 
   getReportDownloadUrl: (reportId: string, format: "pdf" | "markdown") =>
-    `/api/reports/${encodeURIComponent(reportId)}/download?format=${format}`,
+    `${API_BASE_URL}/api/reports/${encodeURIComponent(reportId)}/download?format=${format}`,
 };
