@@ -1,0 +1,1 @@
+"""PaperTrail backend application package."""
