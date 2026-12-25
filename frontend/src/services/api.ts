@@ -11,7 +11,7 @@ import type {
   ResearchGapResponse,
 } from "../types";
 
-const API_BASE_URL = "https://papertrail-5zxv.onrender.com";
+const API_BASE_URL = "";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${url}`, init);
