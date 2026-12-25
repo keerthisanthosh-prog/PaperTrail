@@ -1,3 +1,4 @@
+
 """PaperTrail FastAPI application entry point."""
 
 import logging
@@ -5,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from app.api import analysis, compare, gaps, papers, reports, settings as settings_api
 from app.config import get_settings
@@ -45,6 +46,38 @@ def create_app() -> FastAPI:
         version="1.0.0",
         lifespan=lifespan,
     )
+
+    @app.get("/", response_class=HTMLResponse)
+    async def home():
+        return """
+        <html>
+            <head>
+                <title>PaperTrail</title>
+                <style>
+                    body {
+                        background: #111827;
+                        color: white;
+                        font-family: Arial, sans-serif;
+                        text-align: center;
+                        padding-top: 120px;
+                    }
+                    h1 { font-size: 42px; }
+                    p { color: #cbd5e1; }
+                    .status {
+                        color: #4ade80;
+                        font-weight: bold;
+                    }
+                    a { color: #93c5fd; }
+                </style>
+            </head>
+            <body>
+                <h1>PaperTrail</h1>
+                <p>Research Methodology Intelligence Platform</p>
+                <p class="status">● API is running</p>
+                <p><a href="/docs">Explore API Documentation</a></p>
+            </body>
+        </html>
+        """
 
     app.add_middleware(
         CORSMiddleware,
